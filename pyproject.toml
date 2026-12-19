@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agente-ia-python"
+version = "1.1.0"
+description = "Agente de IA simples com ferramentas (estudo do bootcamp DIO Bradesco): roteador de regras, só biblioteca padrão"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+agente-ia = "agente:main"
+
+[tool.setuptools]
+py-modules = ["agente"]
