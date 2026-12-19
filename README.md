@@ -1,6 +1,6 @@
 # Agente de IA em Python (estudo)
 
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![testes](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml)
 
 Agente simples com ferramentas, feito como estudo do bootcamp
 **Bradesco — Agentes de IA do Zero a Prática (DIO)**, que estou cursando.
