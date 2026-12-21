@@ -1,9 +1,11 @@
 # Agente de IA em Python (estudo)
 
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![testes](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml)
+![Agente de IA em Python](docs/capa.svg)
+
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![testes](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/agente-ia-python/actions/workflows/testes.yml) ![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green) ![testes](https://img.shields.io/badge/testes-17%20testes-brightgreen)
 
 Agente simples com ferramentas, feito como estudo do bootcamp
-**Bradesco — Agentes de IA do Zero a Prática (DIO)**, que estou cursando.
+**Microsoft AI-103 — Azure AI (DIO)**, que estou cursando.
 
 Ele demonstra o padrão básico de um agente: receber um objetivo, decidir
 qual ferramenta usar, executar e responder. Para rodar sem chave de API nem
