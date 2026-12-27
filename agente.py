@@ -12,6 +12,7 @@ Uso:
     python agente.py "converta 100 EUR para BRL"   # cotação fixa de estudo
     python agente.py "resuma: <texto longo...>"
     python agente.py "conte as palavras de: <texto...>"
+    python agente.py "consulte a base: o que é TF-IDF?"  # RAG em exemplos/
     python agente.py --ferramentas                 # lista as ferramentas
     python agente.py --passos "calcule 2 ** 10"    # mostra os passos
     python agente.py --interativo                  # conversa até 'sair'
@@ -142,11 +143,25 @@ def ferramenta_texto(texto: str) -> str:
     )
 
 
+def ferramenta_rag(pergunta: str, base: str = "exemplos") -> str:
+    """RAG extrativo (rag.py): responde só da base, com citação, ou recusa."""
+    import rag  # import tardio: rag.py também roda sozinho, sem o agente
+
+    try:
+        indice = rag.indexar_pasta(base)
+    except FileNotFoundError:
+        return f"Base de documentos não encontrada: {base}"
+    if not indice.trechos:
+        return f"Nenhum documento .md/.txt na base: {base}"
+    return rag.responder(pergunta, indice)
+
+
 FERRAMENTAS = {
     "calculadora": ferramenta_calculadora,
     "conversor": ferramenta_conversor,
     "resumo": ferramenta_resumo,
     "texto": ferramenta_texto,
+    "rag": ferramenta_rag,
 }
 
 DESCRICOES = {
@@ -156,6 +171,8 @@ DESCRICOES = {
     "resumo": "resumo extrativo: primeiras frases do texto ('resuma: <texto>')",
     "texto": "conta palavras, frases e caracteres "
     "('conte as palavras de: <texto>' ou 'estatísticas do texto: <texto>')",
+    "rag": "responde só da base exemplos/ (.md/.txt) com citações [fonte], "
+    "ou recusa sem evidência ('consulte a base: <pergunta>')",
 }
 
 
@@ -182,16 +199,29 @@ _PADRAO_TEXTO = re.compile(
 )
 
 
+_PADRAO_RAG = re.compile(
+    r"^(?:consulte|pergunte|busque|pesquise)\s+(?:n?[ao]\s+)?base\s*:\s*(.*)$"
+    r"|^base\s*:\s*(.*)$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
 @dataclass
 class Agente:
     """Laço do agente: roteia o objetivo para uma ferramenta e registra os passos."""
 
     passos: list = field(default_factory=list)
+    base_rag: str = "exemplos"
 
     def executar(self, objetivo: str) -> str:
         texto = objetivo.strip()
         baixo = texto.lower()
         logger.debug("objetivo: %r", texto)
+
+        consulta = _PADRAO_RAG.match(texto)
+        if consulta:
+            pergunta = (consulta.group(1) or consulta.group(2)).strip()
+            return self._usar("rag", pergunta, self.base_rag)
 
         conversao = re.search(
             rf"(\d+(?:[.,]\d+)?)\s*({_PADRAO_MOEDA})\s+para\s+({_PADRAO_MOEDA})",
@@ -223,8 +253,8 @@ class Agente:
         logger.debug("nenhuma ferramenta aplicável")
         return (
             "Não sei resolver isso ainda. Tente: uma conta ('quanto é 15% de 200?'), "
-            "uma conversão ('converta 100 USD para BRL'), 'resuma: <texto>' ou "
-            "'conte as palavras de: <texto>'."
+            "uma conversão ('converta 100 USD para BRL'), 'resuma: <texto>', "
+            "'conte as palavras de: <texto>' ou 'consulte a base: <pergunta>'."
         )
 
     def _usar(self, nome: str, *args) -> str:

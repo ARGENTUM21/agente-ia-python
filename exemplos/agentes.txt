@@ -1,0 +1,11 @@
+Um agente de IA recebe um objetivo, decide qual ferramenta usar,
+executa a ferramenta e observa o resultado antes de responder.
+Ferramentas típicas são calculadora, busca em documentos e chamadas
+de API.
+
+O registro dos passos mostra qual ferramenta foi usada em cada etapa.
+Isso torna o comportamento do agente auditável: dá para ver a decisão,
+a entrada da ferramenta e a saída produzida.
+
+Sem uma ferramenta aplicável, o agente deve dizer que não sabe resolver
+e sugerir o que sabe fazer, em vez de inventar uma resposta.
