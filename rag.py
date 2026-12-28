@@ -127,7 +127,7 @@ class IndiceTFIDF:
         resultados = [
             Resultado(trecho, sum(peso * vetor.get(termo, 0.0)
                                   for termo, peso in consulta.items()))
-            for trecho, vetor in zip(self.trechos, self._vetores)
+            for trecho, vetor in zip(self.trechos, self._vetores, strict=True)
         ]
         resultados = [r for r in resultados if r.pontuacao > 0]
         resultados.sort(key=lambda r: r.pontuacao, reverse=True)
